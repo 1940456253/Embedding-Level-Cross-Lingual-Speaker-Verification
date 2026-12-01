@@ -1,0 +1,10 @@
+# Install torch and torchaudio together for your CUDA/CPU version first.
+numpy
+pandas
+scipy
+scikit-learn
+threadpoolctl
+PyYAML
+kaldiio
+soundfile
+tqdm
