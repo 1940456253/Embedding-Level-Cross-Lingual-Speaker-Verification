@@ -1,5 +1,7 @@
 # 说话人验证的嵌入层跨语言适配
 
+语言：[English](./README.md) | **中文** | [日本語](./README_日本語.md)
+
 本项目对应论文 *Statistical Modeling and Metric Learning for Embedding-Level Cross-Lingual Adaptation in Speaker Verification*，仅包含 CN-Celeb2 → SITW、MFCC/FBank 两种特征、ECAPA-TDNN/Res2Net/X-Vector 三个模型。可直接在 PyCharm 中打开项目根目录，将运行工作目录设为项目根目录，并给 `src/` 下的入口脚本设置参数。
 
 ## 环境和文件
