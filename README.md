@@ -1,5 +1,7 @@
 # Embedding-Level Cross-Lingual Adaptation for Speaker Verification
 
+Languages: **English** | [中文](./README_中文.md) | [日本語](./README_日本語.md)
+
 Code for the CN-Celeb2 → SITW experiments associated with *Statistical Modeling and Metric Learning for Embedding-Level Cross-Lingual Adaptation in Speaker Verification*. Only MFCC/FBank and ECAPA-TDNN/Res2Net/X-Vector are included. PyCharm: open this folder as a project, select an environment with matching PyTorch/torchaudio, and run the Python files in `src/` with the arguments below (working directory: project root).
 
 ## What is included
