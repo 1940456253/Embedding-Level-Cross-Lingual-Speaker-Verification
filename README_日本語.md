@@ -1,5 +1,7 @@
 # 話者照合の埋め込みレベルにおける言語間適応
 
+言語：[English](./README.md) | [中文](./README_中文.md) | **日本語**
+
 本プロジェクトは *Statistical Modeling and Metric Learning for Embedding-Level Cross-Lingual Adaptation in Speaker Verification* の CN-Celeb2 → SITW 実験を対象とします。特徴は MFCC/FBank、エンコーダは ECAPA-TDNN/Res2Net/X-Vector のみです。PyCharm でプロジェクトのルートを開き、作業ディレクトリをルートに設定して `src/` のスクリプトを実行できます。
 
 ## 環境と入力
