@@ -1,0 +1,15 @@
+# Install the matching CPU/CUDA PyTorch wheels first; see https://pytorch.org/get-started/previous-versions/
+# Tested PyTorch version: 2.4.1; do not install a mismatched torchaudio build.
+torch==2.4.1
+torchaudio==2.4.1
+numpy
+pandas
+scipy
+scikit-learn
+threadpoolctl
+PyYAML
+kaldiio
+soundfile
+tqdm
+# Optional legacy Colab scripts: IPython, psutil (Google Colab runtime).
+# Optional ModelScope download helper: modelscope (not used by the local pipeline).
