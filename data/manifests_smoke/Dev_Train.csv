@@ -1,0 +1,6 @@
+ID,spk,path
+ahrvm,RJJI_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\ahrvm.npy
+akyvw,RLIP_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\akyvw.npy
+angcb,AGCK_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\angcb.npy
+apygp,IGVE_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\apygp.npy
+aumyy,CENR_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\aumyy.npy

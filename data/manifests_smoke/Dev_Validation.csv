@@ -1,0 +1,6 @@
+ID,spk,path
+apmpi,AEEY_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\apmpi.npy
+biwsz,AEEY_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\biwsz.npy
+rjmtq,AEEY_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\rjmtq.npy
+uhwjv,AEEY_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\uhwjv.npy
+vecfl,AEEY_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\vecfl.npy
