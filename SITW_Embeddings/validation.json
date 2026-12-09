@@ -1,0 +1,193 @@
+{
+  "subset_checks": [
+    {
+      "encoder": "ECAPA-TDNN",
+      "feature": "MFCC",
+      "split": "Dev_Train",
+      "matched": 786,
+      "total": 992,
+      "mean_max_cosine": 0.9850267171859741
+    },
+    {
+      "encoder": "ECAPA-TDNN",
+      "feature": "MFCC",
+      "split": "Dev_Validation",
+      "matched": 269,
+      "total": 354,
+      "mean_max_cosine": 0.9793197512626648
+    },
+    {
+      "encoder": "ECAPA-TDNN",
+      "feature": "FBank",
+      "split": "Dev_Train",
+      "matched": 786,
+      "total": 992,
+      "mean_max_cosine": 0.9884846806526184
+    },
+    {
+      "encoder": "ECAPA-TDNN",
+      "feature": "FBank",
+      "split": "Dev_Validation",
+      "matched": 269,
+      "total": 354,
+      "mean_max_cosine": 0.984094500541687
+    },
+    {
+      "encoder": "Res2Net",
+      "feature": "MFCC",
+      "split": "Dev_Train",
+      "matched": 992,
+      "total": 992,
+      "mean_max_cosine": 1.0
+    },
+    {
+      "encoder": "Res2Net",
+      "feature": "MFCC",
+      "split": "Dev_Validation",
+      "matched": 354,
+      "total": 354,
+      "mean_max_cosine": 1.0
+    },
+    {
+      "encoder": "Res2Net",
+      "feature": "FBank",
+      "split": "Dev_Train",
+      "matched": 992,
+      "total": 992,
+      "mean_max_cosine": 1.0
+    },
+    {
+      "encoder": "Res2Net",
+      "feature": "FBank",
+      "split": "Dev_Validation",
+      "matched": 354,
+      "total": 354,
+      "mean_max_cosine": 1.0
+    },
+    {
+      "encoder": "X-Vector",
+      "feature": "MFCC",
+      "split": "Dev_Train",
+      "matched": 992,
+      "total": 992,
+      "mean_max_cosine": 1.0
+    },
+    {
+      "encoder": "X-Vector",
+      "feature": "MFCC",
+      "split": "Dev_Validation",
+      "matched": 354,
+      "total": 354,
+      "mean_max_cosine": 1.0
+    },
+    {
+      "encoder": "X-Vector",
+      "feature": "FBank",
+      "split": "Dev_Train",
+      "matched": 992,
+      "total": 992,
+      "mean_max_cosine": 1.0
+    },
+    {
+      "encoder": "X-Vector",
+      "feature": "FBank",
+      "split": "Dev_Validation",
+      "matched": 354,
+      "total": 354,
+      "mean_max_cosine": 1.0
+    }
+  ],
+  "duplicates": [
+    [
+      "cache-20261209T102614Z-1-001.zip",
+      "cache/mfcc_eval_fixed_30s_end_aligned_chunk_mean.npz",
+      "06951bf16048b8756f1931fb1c01a3cf2fd255e634a33fc3eae8275a1a7e6b69"
+    ],
+    [
+      "cache-20261209T102614Z-1-001.zip",
+      "cache/afsc_filter_epoch_0_train_fixed_30s_end_aligned_chunk_mean.npz",
+      "e860117d6cd02e28abf10c47dcbbd8869dabc90405654c347bd6e27f79d4025f"
+    ],
+    [
+      "cache-20261209T102614Z-1-001.zip",
+      "cache/afsc_filter_epoch_0_eval_fixed_30s_end_aligned_chunk_mean.npz",
+      "0d48f3de56ef6993e1a60c0dcc39a8855eaa2273874b53a2b0648375469e526e"
+    ],
+    [
+      "cache-20261209T102614Z-1-001.zip",
+      "cache/fbank_eval_fixed_30s_end_aligned_chunk_mean.npz",
+      "8aca85681411576aaa0e666ed45a4e2150290116abb6fd852b7b8002477bc07a"
+    ],
+    [
+      "cache-20261209T102614Z-1-001.zip",
+      "cache/mfcc_train_fixed_30s_end_aligned_chunk_mean.npz",
+      "b2b6e721e03d10dc0ed678a7e1750a8a6bd302299e9b1b73b6b2a56737d253da"
+    ],
+    [
+      "cache-20261209T102614Z-1-001.zip",
+      "cache/fbank_train_fixed_30s_end_aligned_chunk_mean.npz",
+      "5012537ce50a7450d90baafe5fb10db6b55cf72259bbacec25fcdb5224d39327"
+    ],
+    [
+      "res2net Dev All Eval.zip",
+      "cache/fbank_dev_fixed_30s_chunk_mean.npz",
+      "051275477516f5e2eb636ec40ed29c8f8b449ff0a2a0db0fe5255e7d78a9905e"
+    ],
+    [
+      "res2net Dev All Eval.zip",
+      "cache/fbank_eval_fixed_30s_chunk_mean.npz",
+      "0af63f297c050735c90d1b3bed527c7fb5b3d18e07243749314b949d5939381b"
+    ],
+    [
+      "res2net Dev All Eval.zip",
+      "cache/mfcc_eval_fixed_30s_chunk_mean.npz",
+      "a918a21293e4f490571e99fea0047b429f5a36887f4b2079c6084a77bb2289e7"
+    ],
+    [
+      "res2net Dev All Eval.zip",
+      "cache/afsc_dev_fixed_30s_chunk_mean.npz",
+      "b6004dea201a37e6a3b74b2a86604a43e5ce728bf31fd4d97064a789446a615c"
+    ],
+    [
+      "res2net Dev All Eval.zip",
+      "cache/afsc_eval_fixed_30s_chunk_mean.npz",
+      "08afd206fd254e103326b9bef6751384eeaabcb9eafedbe59dd26613191720ce"
+    ],
+    [
+      "res2net Dev All Eval.zip",
+      "cache/mfcc_dev_fixed_30s_chunk_mean.npz",
+      "af777154a867579131bf5ff03f66374859584275f986aaa575b519121fd4a7df"
+    ],
+    [
+      "xvector Dev All Eval.zip",
+      "cache/fbank_dev_fixed_30s_chunk_mean.npz",
+      "051275477516f5e2eb636ec40ed29c8f8b449ff0a2a0db0fe5255e7d78a9905e"
+    ],
+    [
+      "xvector Dev All Eval.zip",
+      "cache/afsc_dev_fixed_30s_chunk_mean.npz",
+      "b6004dea201a37e6a3b74b2a86604a43e5ce728bf31fd4d97064a789446a615c"
+    ],
+    [
+      "xvector Dev All Eval.zip",
+      "cache/mfcc_eval_fixed_30s_chunk_mean.npz",
+      "a918a21293e4f490571e99fea0047b429f5a36887f4b2079c6084a77bb2289e7"
+    ],
+    [
+      "xvector Dev All Eval.zip",
+      "cache/fbank_eval_fixed_30s_chunk_mean.npz",
+      "0af63f297c050735c90d1b3bed527c7fb5b3d18e07243749314b949d5939381b"
+    ],
+    [
+      "xvector Dev All Eval.zip",
+      "cache/mfcc_dev_fixed_30s_chunk_mean.npz",
+      "af777154a867579131bf5ff03f66374859584275f986aaa575b519121fd4a7df"
+    ],
+    [
+      "xvector Dev All Eval.zip",
+      "cache/afsc_eval_fixed_30s_chunk_mean.npz",
+      "08afd206fd254e103326b9bef6751384eeaabcb9eafedbe59dd26613191720ce"
+    ]
+  ],
+  "unmatched": []
+}
