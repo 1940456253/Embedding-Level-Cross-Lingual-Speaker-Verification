@@ -1,6 +1,0 @@
-ID,spk,path
-aeglv,IKRF_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\aeglv.npy
-afzwk,BGRR_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\afzwk.npy
-ahrvm,RJJI_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\ahrvm.npy
-akyvw,RLIP_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\akyvw.npy
-angcb,AGCK_sitw_dev_finetune,C:\Speech_Data\sitw\dev_npy\audio\angcb.npy
