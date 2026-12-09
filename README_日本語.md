@@ -6,7 +6,7 @@
 
 ## 1. 研究概要
 
-本リポジトリは、話者照合における埋め込み空間での言語間ドメイン適応に関する研究の実装と実験用リソースを提供します。中国語音声で事前学習した話者エンコーダを英語の Speakers in the Wild（SITW）コーパスに適用し、エンコーダのパラメータを固定したまま、6種類のエンコーダ・音響特徴量の組合せについて、統計的モデリング、距離学習アダプタ、スコア融合を評価します。
+本リポジトリは、話者照合における埋め込み空間での言語間ドメイン適応に関する研究の実装と実験用リソースを提供します。中国語の CN-Celeb.T 学習セットで事前学習した話者エンコーダを英語の Speakers in the Wild（SITW）コーパスに適用し、エンコーダのパラメータを固定したまま、6種類のエンコーダ・音響特徴量の組合せについて、統計的モデリング、距離学習アダプタ、スコア融合を評価します。
 
 ## 2. 全体構成とクイックスタート
 
@@ -22,7 +22,7 @@
 |---|---|---|
 | A. 埋め込み空間での適応（推奨） | 同梱 NPZ、公式 Eval プロトコル | Baseline・実験1–7 |
 | B. 埋め込みの独自抽出 | 正規に取得した SITW 音声とラベル、6種類の CKPT/YAML | 原音声から埋め込みを生成 |
-| C. ソースドメインでの学習 | CN-Celeb 学習データ、モデル設定、方法 B のリソース | エンコーダの新規学習 |
+| C. ソースドメインでの学習 | CN-Celeb.T 学習データ、モデル設定、方法 B のリソース | エンコーダの新規学習 |
 
 環境構築後、公式プロトコルを `data/SITW/eval/` に配置するか、実際のパスを `--protocol` で指定してください。リポジトリ直下で実行します。
 
@@ -89,7 +89,7 @@ CPU のみを使用する場合、ホイールのインデックスを `https://
 
 ## 5. データセットの準備
 
-データセット情報：[CN-Celeb](https://www.cnceleb.org/dataset) · [CN-Celeb2 (OpenSLR 82)](https://www.openslr.org/82/) · [SITW dataset description](https://www.sri.com/publication/speech-natural-language-pubs/the-speakers-in-the-wild-sitw-speaker-recognition-database/) · [SITW paper](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html)。
+データセット情報：[CN-Celeb 公式サイト](https://www.cnceleb.org/dataset) · [CN-Celeb データのダウンロード（OpenSLR 82）](https://www.openslr.org/82/) · [SITW dataset description](https://www.sri.com/publication/speech-natural-language-pubs/the-speakers-in-the-wild-sitw-speaker-recognition-database/) · [SITW paper](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html)。
 
 SITW Dev および Eval は正規の配布元から取得してください。抽出済み埋め込みを使用する場合は Eval プロトコルのみが必要であり、独自抽出には音声も必要です。ローカルのディレクトリ構成例を以下に示します。
 
@@ -104,7 +104,7 @@ data/SITW/
     └── keys/core-core.lst
 ```
 
-ソースドメインでの学習を行う場合は、配布元の手順に従って必要な CN-Celeb 学習データを取得・展開し、話者ごとに音声を整理してください。学習データと評価データは分離します。本リポジトリには原音声を含みません。
+論文の表記に合わせて、**CN-Celeb.T** は、本研究のソースドメイン学習データを指します。**CN-Celeb1 の開発セットと CN-Celeb2 の全データ**から構成され、合計 **2,793 話者**を含みます。ソースドメインでの学習を行う場合は、配布元の手順に従ってこれらのデータを取得・展開し、CN-Celeb.T の音声を話者ごとに整理してください。CN-Celeb1 の評価セットはソースドメイン学習に使用しません。本リポジトリには原音声を含みません。
 
 ## 6. 音響特徴量
 
@@ -112,7 +112,7 @@ ECAPA-TDNN、Res2Net、X-Vector と MFCC、FBank の組合せによる6条件を
 
 ## 7. 話者エンコーダの学習（任意）
 
-提供するソースドメイン学習設定と実行入口は、2,793種類の学習話者 ID を必要とします。CN-Celeb2 単体の話者数がこのクラス数と一致するとは限りません。事前学習の厳密な再現には、対応する学習データの範囲とデータリストが必要です。本節は学習用インターフェースを説明するものであり、任意の CN-Celeb データから公開済み重みが再現されることを保証するものではありません。
+提供するソースドメイン学習設定と実行スクリプトは、**2,793 種類の話者 ID**を必要とし、第5節で定義した **CN-Celeb.T** に対応します。この学習データからリストを作成し、学習前に話者 ID を確認してください。既存の実装に合わせて、以下のコマンドでは `cn2` サブコマンド、`--split cn2` の値、およびリストのファイル名例 `cn2_train.csv` を使用します。いずれも本説明では CN-Celeb.T の学習処理に使用します。
 
 話者ごとに整理した学習音声からリストを生成し、話者数を確認します。`--speaker-depth` は実際のディレクトリ階層に合わせてください。
 
@@ -131,7 +131,7 @@ python src/pretrain.py --encoder ecapa --feature mfcc --config "pretrained/MFCC+
 
 ## 8. 事前学習済みモデル
 
-6種類の事前学習済み話者エンコーダおよび設定ファイルは [GitHub Releases](https://github.com/1940456253/Embedding-Level-Cross-Lingual-Speaker-Verification/releases) から取得できます。`pretrained/` などのローカルディレクトリに展開してください。抽出スクリプトは以下の接頭辞に対応する `_config.yaml` と `_model.ckpt` を再帰的に探索します。各ファイルは1つずつ配置してください。
+**CN-Celeb.T** で事前学習した6種類の話者エンコーダおよび設定ファイルは [GitHub Releases](https://github.com/1940456253/Embedding-Level-Cross-Lingual-Speaker-Verification/releases) から取得できます。`pretrained/` などのローカルディレクトリに展開してください。抽出スクリプトは以下の接頭辞に対応する `_config.yaml` と `_model.ckpt` を再帰的に探索します。各ファイルは1つずつ配置してください。
 
 | Encoder | MFCC | FBank |
 |---|---|---|
@@ -412,7 +412,7 @@ python run.py --stage check --embeddings data/SITW_Embeddings --protocol data/SI
 
 本実装を使用する際は、対応する論文 **Statistical Modeling and Metric Learning for Embedding-Level Cross-Lingual Adaptation in Speaker Verification** と、関連するデータセットおよびモデル実装を引用してください。対応論文の書誌情報は正式な出版版を参照してください。
 
-- [CN-Celeb コーパス](https://www.cnceleb.org/dataset)、[CN-Celeb2](https://www.openslr.org/82/)。
+- **CN-Celeb.T** の構築に用いる CN-Celeb データ：[公式サイト](https://www.cnceleb.org/dataset)、[OpenSLR 82](https://www.openslr.org/82/)。
 - M. McLaren ら、[The Speakers in the Wild (SITW) Speaker Recognition Database](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html)、Interspeech 2016。
 - [3D-Speaker](https://github.com/alibaba-damo-academy/3D-Speaker)：話者認識実装。
 

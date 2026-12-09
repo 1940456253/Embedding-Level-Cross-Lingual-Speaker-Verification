@@ -6,7 +6,7 @@
 
 ## 1. Introduction
 
-This repository provides the research implementation and experimental resources for embedding-level cross-lingual adaptation in speaker verification. Speaker encoders pretrained on Chinese-language speech are applied to the English-language Speakers in the Wild (SITW) corpus. The encoders remain frozen during target-domain adaptation. The study investigates statistical modeling, metric-learning adapters, and score fusion across six encoder–feature configurations.
+This repository provides the research implementation and experimental resources for embedding-level cross-lingual adaptation in speaker verification. Speaker encoders pretrained on the Chinese-language CN-Celeb.T training set are applied to the English-language Speakers in the Wild (SITW) corpus. The encoders remain frozen during target-domain adaptation. The study investigates statistical modeling, metric-learning adapters, and score fusion across six encoder–feature configurations.
 
 ## 2. Framework and quick start
 
@@ -23,7 +23,7 @@ Speech → MFCC / FBank → Frozen speaker encoder → 192-D embedding
 |---|---|---|
 | A. Embedding-level adaptation (recommended) | Bundled NPZ files; official Eval protocol | Baseline and Experiments 1–7 |
 | B. Independent embedding extraction | Authorized SITW audio and labels; six pretrained checkpoints and YAMLs | Generate embeddings from speech |
-| C. Source-domain training | CN-Celeb training data and model configurations; resources for workflow B | Train speaker encoders from scratch |
+| C. Source-domain training | CN-Celeb.T training data and model configurations; resources for workflow B | Train speaker encoders from scratch |
 
 After cloning and installing the environment, place the official protocol under `data/SITW/eval/` or change `--protocol` to its actual location. From the repository root:
 
@@ -92,7 +92,7 @@ For CPU-only execution, replace the wheel index with `https://download.pytorch.o
 
 ## 5. Dataset preparation
 
-Dataset resources: [CN-Celeb](https://www.cnceleb.org/dataset) · [CN-Celeb2 (OpenSLR 82)](https://www.openslr.org/82/) · [SITW dataset description](https://www.sri.com/publication/speech-natural-language-pubs/the-speakers-in-the-wild-sitw-speaker-recognition-database/) · [SITW paper](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html).
+Dataset resources: [CN-Celeb official website](https://www.cnceleb.org/dataset) · [CN-Celeb data downloads (OpenSLR 82)](https://www.openslr.org/82/) · [SITW dataset description](https://www.sri.com/publication/speech-natural-language-pubs/the-speakers-in-the-wild-sitw-speaker-recognition-database/) · [SITW paper](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html).
 
 Obtain SITW Dev and Eval from an authorized distribution. For the recommended workflow only the Eval lists and key are required; for extraction obtain the audio as well. An example local layout is:
 
@@ -107,7 +107,7 @@ data/SITW/
     └── keys/core-core.lst
 ```
 
-For source-domain training, obtain the appropriate CN-Celeb training partition, extract the archive parts according to the provider's instructions, and organize audio by speaker. Keep evaluation data separate. No raw speech is distributed in this repository.
+Following the terminology in the paper, **CN-Celeb.T** denotes the source-domain training set comprising the development set of CN-Celeb1 and the complete CN-Celeb2 dataset, with **2,793 speakers** in total. Obtain these resources from the dataset provider, extract the archive parts according to the provider's instructions, and organize the CN-Celeb.T audio by speaker. Keep the CN-Celeb1 evaluation partition separate from source training. No raw speech is distributed in this repository.
 
 ## 6. Acoustic features
 
@@ -115,7 +115,7 @@ The six configurations combine ECAPA-TDNN, Res2Net, and X-Vector with MFCC and F
 
 ## 7. Speaker encoder training (optional)
 
-The supplied training configurations and launcher require 2,793 distinct source training speaker IDs. CN-Celeb2 alone should not be assumed to have this exact speaker count; exact reproduction of source training requires the corresponding training partition and manifest. This section documents the training interface rather than asserting that an arbitrary CN-Celeb download reproduces the checkpoints.
+The supplied training configurations and launcher require **2,793 distinct speaker IDs**, corresponding to **CN-Celeb.T** as defined in Section 5. Prepare the training manifest from this partition and verify the speaker identities before training. The command-line selector `cn2`, the `--split cn2` value, and the example filename `cn2_train.csv` are retained to match the existing implementation; all refer here to the CN-Celeb.T training workflow.
 
 Generate a manifest from the selected speaker-organized training directory (`--speaker-depth` must match its layout), then verify its speaker count:
 
@@ -134,7 +134,7 @@ Use `--encoder ecapa|res2net|xvector` and `--feature mfcc|fbank` with the corres
 
 ## 8. Pretrained models
 
-The six pretrained speaker encoders and their configurations are available from [GitHub Releases](https://github.com/1940456253/Embedding-Level-Cross-Lingual-Speaker-Verification/releases). Unpack the files under a local directory such as `pretrained/`. The extraction interface searches recursively for exactly one `_config.yaml` and one `_model.ckpt` per prefix:
+The six speaker encoders pretrained on **CN-Celeb.T** and their configurations are available from [GitHub Releases](https://github.com/1940456253/Embedding-Level-Cross-Lingual-Speaker-Verification/releases). Unpack the files under a local directory such as `pretrained/`. The extraction interface searches recursively for exactly one `_config.yaml` and one `_model.ckpt` per prefix:
 
 | Encoder | MFCC | FBank |
 |---|---|---|
@@ -415,7 +415,7 @@ The baseline and Experiments 1–7 have been executed successfully with the dist
 
 When using this implementation, please cite the accompanying study, **Statistical Modeling and Metric Learning for Embedding-Level Cross-Lingual Adaptation in Speaker Verification**, together with the relevant datasets and model implementations. Bibliographic details of the accompanying study should be taken from its published version when available.
 
-- [CN-Celeb corpus](https://www.cnceleb.org/dataset) and [CN-Celeb2](https://www.openslr.org/82/).
+- CN-Celeb resources used to construct **CN-Celeb.T**: [official website](https://www.cnceleb.org/dataset) and [OpenSLR 82](https://www.openslr.org/82/).
 - M. McLaren et al., [The Speakers in the Wild (SITW) Speaker Recognition Database](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html), Interspeech 2016.
 - [3D-Speaker](https://github.com/alibaba-damo-academy/3D-Speaker), for the speaker recognition implementation.
 

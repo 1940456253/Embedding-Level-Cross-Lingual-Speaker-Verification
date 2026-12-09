@@ -6,7 +6,7 @@
 
 ## 1. 研究介绍
 
-本仓库提供说话人验证中嵌入空间跨语言域适应研究的实现代码与实验资源。研究将基于中文语音预训练的说话人编码器应用于英文 Speakers in the Wild（SITW）语料，在保持编码器参数冻结的条件下，针对六种编码器与声学特征组合，系统研究统计建模、度量学习 Adapter 以及评分融合方法。
+本仓库提供说话人验证中嵌入空间跨语言域适应研究的实现代码与实验资源。研究将基于中文 CN-Celeb.T 训练集预训练的说话人编码器应用于英文 Speakers in the Wild（SITW）语料，在保持编码器参数冻结的条件下，针对六种编码器与声学特征组合，系统研究统计建模、度量学习 Adapter 以及评分融合方法。
 
 ## 2. 研究框架与快速开始
 
@@ -22,7 +22,7 @@
 |---|---|---|
 | A. 嵌入空间域适应（推荐） | 仓库内 NPZ、官方 Eval 协议 | Baseline 与实验1–7 |
 | B. 自行提取 Embedding | 合法获取的 SITW 音频与标签、六组 CKPT/YAML | 从原始语音生成向量 |
-| C. 源域模型训练 | CN-Celeb 训练数据、模型配置及路线 B 所需资源 | 从头训练说话人编码器 |
+| C. 源域模型训练 | CN-Celeb.T 训练数据、模型配置及路线 B 所需资源 | 从头训练说话人编码器 |
 
 完成环境配置后，将官方协议放在 `data/SITW/eval/`，或将 `--protocol` 指定为实际位置。在项目根目录执行：
 
@@ -89,7 +89,7 @@ python -c "import torch, torchaudio, soundfile; print(torch.__version__, torchau
 
 ## 5. 数据集准备
 
-数据集资源：[CN-Celeb](https://www.cnceleb.org/dataset) · [CN-Celeb2 (OpenSLR 82)](https://www.openslr.org/82/) · [SITW dataset description](https://www.sri.com/publication/speech-natural-language-pubs/the-speakers-in-the-wild-sitw-speaker-recognition-database/) · [SITW paper](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html)。
+数据集资源：[CN-Celeb 官方网站](https://www.cnceleb.org/dataset) · [CN-Celeb 数据下载（OpenSLR 82）](https://www.openslr.org/82/) · [SITW dataset description](https://www.sri.com/publication/speech-natural-language-pubs/the-speakers-in-the-wild-sitw-speaker-recognition-database/) · [SITW paper](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html)。
 
 请通过授权渠道获取 SITW Dev 和 Eval。直接使用预提取向量时，仅需 Eval 协议；自行提取向量时还需原始音频。推荐的数据目录示例如下：
 
@@ -104,7 +104,7 @@ data/SITW/
     └── keys/core-core.lst
 ```
 
-若需进行源域训练，请按照数据提供方说明下载所需 CN-Celeb 训练划分、合并及解压相应压缩包，并按说话人组织音频。训练数据与测试数据须严格分离。本仓库不提供原始语音。
+按照论文中的定义，**CN-Celeb.T** 指本研究使用的源域训练集，由 **CN-Celeb1 的开发集与完整 CN-Celeb2 数据集**组成，共包含 **2,793 名说话人**。若需进行源域训练，请从数据提供方获取上述数据，按照说明合并及解压相应压缩包，并按说话人组织 CN-Celeb.T 音频。CN-Celeb1 的评估划分不用于源域训练。本仓库不提供原始语音。
 
 ## 6. 声学特征
 
@@ -112,7 +112,7 @@ data/SITW/
 
 ## 7. 说话人编码器训练（可选）
 
-所提供的源域训练配置及训练入口要求2,793个不同的说话人 ID。CN-Celeb2 单独的数据规模不能直接等同于该类别数；精确复现源域训练需要对应的训练划分与数据清单。本节说明训练接口，不假定任意 CN-Celeb 数据下载均能复现已发布权重。
+所提供的源域训练配置及训练入口要求 **2,793 个不同的说话人 ID**，对应第5节定义的 **CN-Celeb.T**。请据此构建训练清单，并在训练前核对说话人标识。为与现有实现一致，下列命令保留 `cn2` 子命令、`--split cn2` 参数值及示例文件名 `cn2_train.csv`；它们在这里均用于 CN-Celeb.T 训练流程。
 
 从按说话人组织的训练目录生成数据清单，并验证说话人数量。`--speaker-depth` 需与实际目录层级匹配：
 
@@ -131,7 +131,7 @@ python src/pretrain.py --encoder ecapa --feature mfcc --config "pretrained/MFCC+
 
 ## 8. 预训练模型
 
-六种预训练说话人编码器及相应配置可从 [GitHub Releases](https://github.com/1940456253/Embedding-Level-Cross-Lingual-Speaker-Verification/releases) 获取。解压至本地目录，例如 `pretrained/`。提取脚本递归查找以下前缀对应的 `_config.yaml` 和 `_model.ckpt`，每种文件应仅有一份：
+在 **CN-Celeb.T** 上预训练的六种说话人编码器及相应配置可从 [GitHub Releases](https://github.com/1940456253/Embedding-Level-Cross-Lingual-Speaker-Verification/releases) 获取。解压至本地目录，例如 `pretrained/`。提取脚本递归查找以下前缀对应的 `_config.yaml` 和 `_model.ckpt`，每种文件应仅有一份：
 
 | Encoder | MFCC | FBank |
 |---|---|---|
@@ -412,7 +412,7 @@ Baseline 与实验1–7 已使用发布的向量数据成功执行。SITW Dev/Ev
 
 使用本研究实现时，请引用配套论文 **Statistical Modeling and Metric Learning for Embedding-Level Cross-Lingual Adaptation in Speaker Verification**，以及所涉及的数据集与模型实现。论文书目信息以正式发表版本为准。
 
-- [CN-Celeb 语料库](https://www.cnceleb.org/dataset) 与 [CN-Celeb2](https://www.openslr.org/82/)。
+- 用于构建 **CN-Celeb.T** 的 CN-Celeb 数据资源：[官方网站](https://www.cnceleb.org/dataset)与 [OpenSLR 82](https://www.openslr.org/82/)。
 - M. McLaren 等，[The Speakers in the Wild (SITW) Speaker Recognition Database](https://www.isca-archive.org/interspeech_2016/mclaren16_interspeech.html)，Interspeech 2016。
 - [3D-Speaker](https://github.com/alibaba-damo-academy/3D-Speaker)，说话人识别相关实现。
 
